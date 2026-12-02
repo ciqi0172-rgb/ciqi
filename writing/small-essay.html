@@ -1082,6 +1082,7 @@ function renderMarkedEssay(el,x){
  const formatLine=/^(Dear\s+.+,|Dear Sir or Madam,|Yours(?: sincerely| faithfully)?[,]?$|Best wishes[,]?$|Li Ming$|NOTICE$|The Students['’] Union$|The Organizing Committee$|The University Library$|Postgraduates['’] Association$|\[发布单位\]|\[日期\])$/i;
  const fixed=/^(I am writing to|I am glad to hear|Thank you for|On behalf of|I would like to invite|I would be grateful if|We would be grateful if|We would be delighted|I sincerely apologize|I hope|Welcome to|Volunteers are wanted|Applicants should|If interested|The volunteers will|The selected student will|To make things right|It would be helpful|I would also suggest|In addition, the story|One of its best|What makes|The film is|The program aims|The contest will|The ceremony will|The story follows|The book offers|I would strongly recommend|The library provides|The university library welcomes|The book is a novel|is a historic site|Project Hope is a public welfare program|The demonstration is a cultural activity|They are handwritten letters|I am writing to introduce|I am writing to recommend|I am writing to offer|I am writing to invite|I am writing to ask|I am writing to inform|I am writing to apologize)/i;
  const connector=/^(To begin with|First|Second|In addition|More importantly|For example|For instance|As for|Finally|By contrast|Together)/i;
+ let sentenceIndex=0;
  lines.forEach(line=>{
   if(formatLine.test(line)||/^\[.*\]$/.test(line)){
    const p=document.createElement('p');p.className='essay-format';p.textContent=line;el.appendChild(p);return;
@@ -1091,7 +1092,7 @@ function renderMarkedEssay(el,x){
    const p=document.createElement('p');p.style.margin='0 0 9px';
    const span=document.createElement('span');span.className=fixed.test(sentence)?'mark-template':connector.test(sentence)?'mark-logic':'mark-topic';span.textContent=sentence;p.appendChild(span);
    const tag=document.createElement('small');tag.style.cssText='display:inline-block;margin-left:7px;color:#426b56;font:700 10px sans-serif';
-   const module=getSentenceModule(x[0],0,sentence);const plan=combinationPlans[x[0]];
+   const module=getSentenceModule(x[0],sentenceIndex++,sentence);const plan=combinationPlans[x[0]];
    const role=module==="关系句"?"关系承接":module==="答疑任务"?"题目直接答疑":(plan?.main?.includes(module)?"主模板":"辅助模板／必要信息");
    tag.textContent='模板逻辑：'+module+'（'+role+'）';p.appendChild(tag);el.appendChild(p);
   });
